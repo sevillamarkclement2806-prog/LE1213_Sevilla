@@ -1,0 +1,55 @@
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    int n, i;
+    char name[100];
+    int age;
+    char course[100];
+
+    fp = fopen("student_records.txt", "w");
+    if (fp == NULL) {
+        printf("Error. File not found");
+        return 1;
+    }
+
+        printf("How many students do you want to record? ");
+        scanf("%d", &n);
+        getchar();
+
+        for (i = 1; i <= n; i++){
+            printf("\n===== Student %d =====\n", i);
+            printf("Enter Name: ");
+            fgets(name, sizeof(name), stdin);
+            printf("Enter Age: ");
+            scanf("%d", &age);
+            getchar();
+            printf("Enter Course: ");
+            fgets(course, sizeof(course), stdin);
+       
+            fprintf(fp, "Name: %s", name);
+            fprintf(fp, "Age: %d\n", age);
+            fprintf(fp, "Course: %s\n", course);
+            fprintf(fp, "--------------------------------\n");  
+           
+        }
+        printf("Student database saved successfully to file\n");
+        fclose(fp);
+
+        fp = fopen("student_records.txt", "r");
+        if (fp == NULL){
+            printf("Error opening file foppr reading!!\n");
+        } else {
+            char line[1000];
+            printf("===== Reading Student Database =====\n");
+            while(fgets(line, sizeof(line), fp)) {
+            printf("%s", line);
+            }
+            
+        }
+        fclose(fp);
+        return 0;
+        
+
+    }
+
